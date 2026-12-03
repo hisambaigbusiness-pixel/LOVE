@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Hoodie for Taiba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, a love note
+   IDEA: a gift you unwrap by putting it on, a snowy December window
+   PICTURE: a cold little bear in the snow who gets a cosy hoodie
+   COLOUR and TYPE: blush pink, deep berry ink, rose window; Fredoka + Caveat handwriting
+   LAYOUT: one column, letter, scene, button, reply note */
+:root{color-scheme:light dark;--bg:light-dark(#fdeaf0,#1d0f19);--ink:light-dark(#5e1739,#fbe3ec);--soft:light-dark(#8f4a68,#d9a9bd);--card:light-dark(#fff8fa,#2b1724);--win:light-dark(#f6bfd0,#3d1a33);--win2:light-dark(#ee9db7,#2a1226);--acc:light-dark(#d6336c,#ff7aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<style>
+.to{font-weight:500;color:var(--soft);font-size:15px;margin:0 0 4px}
+h1{font-size:clamp(32px,9vw,44px);line-height:1.05;font-weight:600;margin:0 0 18px;text-wrap:balance}
+.letter{background:var(--card);border-radius:22px;padding:20px 22px 16px;box-shadow:0 10px 30px -18px #b0305f66;font:500 23px/1.3 Caveat,cursive}
+.letter p{margin:0 0 10px}
+.letter .last{font-weight:700;color:var(--acc)}
+</style>
+<p class="to">for Taiba, on hoodie day</p>
+<h1>A little hoodie, just for you</h1>
+<div class="letter">
+  <p>Taiba,</p>
+  <p>It's hoodie day, and if I could, I'd wrap you up in something soft and warm right now.</p>
+  <p>There's a lot of distance between us, but none of it changes how much I love you, or how often you're on my mind.</p>
+  <p>So here's a little something for you. It's small, it's virtual, and it's stitched entirely out of love.</p>
+  <p class="last">I hope you like my virtual hoodie.</p>
+</div>
+
+<style>
+.scene{position:relative;margin:22px 0 0;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,var(--win2),var(--win));aspect-ratio:1/1.02;max-height:470px;width:100%}
+.scene svg{position:absolute;inset:6% 4% 0;width:92%;height:94%}
+.flake{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:fall var(--d) linear var(--dl) infinite}
+@keyframes fall{to{transform:translate(var(--x),520px)}}
+.heart{position:absolute;bottom:38%;font-size:var(--s);color:#ff4f8b;pointer-events:none;animation:rise 1.8s ease-out forwards;text-shadow:0 2px 6px #fff8}
+@keyframes rise{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-230px) scale(1.15);opacity:0}}
+.hw{opacity:0;transform:translateY(-34px);transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.6,.5,1)}
+svg.on .hw{opacity:1;transform:none}
+#kid{animation:shiver .14s ease-in-out infinite alternate}
+svg.on #kid{animation:none}
+@keyframes shiver{from{transform:translateX(-1.6px)}to{transform:translateX(1.6px)}}
+.happy,svg.on .cold{display:none}svg.on .happy{display:inline}
+.brr{position:absolute;left:0;right:0;top:12px;text-align:center;font:600 16px Fredoka,sans-serif;color:#fff;letter-spacing:.02em;transition:opacity .4s}
+.scene.on .brr{opacity:0}
+</style>
+<div class="scene" id="scene">
+  <div class="brr">brr… it's cold out there in Khorogh</div>
+  <svg id="art" viewBox="0 0 300 330" role="img" aria-label="A little bear in the snow, ready for a hoodie" style="--hc:#f7a8c4;--hs:#ec84a9">
+    <ellipse cx="150" cy="320" rx="86" ry="8" fill="#00000022"/>
+    <g id="kid">
+      <!-- bear ears -->
+      <circle cx="102" cy="100" r="20" fill="#e3ad7f"/><circle cx="102" cy="100" r="10" fill="#f4a3b8"/>
+      <circle cx="198" cy="100" r="20" fill="#e3ad7f"/><circle cx="198" cy="100" r="10" fill="#f4a3b8"/>
+      <!-- hood back + hood ears -->
+      <g class="hw" style="transition-delay:.15s">
+        <circle cx="98" cy="84" r="21" style="fill:var(--hc)"/><circle cx="98" cy="84" r="10" style="fill:var(--hs)"/>
+        <circle cx="202" cy="84" r="21" style="fill:var(--hc)"/><circle cx="202" cy="84" r="10" style="fill:var(--hs)"/>
+        <circle cx="150" cy="150" r="84" style="fill:var(--hc)"/>
+      </g>
+      <!-- bare arms + tee -->
+      <ellipse cx="88" cy="262" rx="15" ry="32" transform="rotate(14 88 262)" fill="#e3ad7f"/>
+      <ellipse cx="212" cy="262" rx="15" ry="32" transform="rotate(-14 212 262)" fill="#e3ad7f"/>
+      <path d="M92 314 Q90 238 122 216 L178 216 Q210 238 208 314 Z" fill="#fffafc" stroke="#e7c3d0" stroke-width="2"/>
+      <!-- hoodie body -->
+      <g class="hw" style="transition-delay:.3s">
+        <ellipse cx="84" cy="262" rx="21" ry="38" transform="rotate(14 84 262)" style="fill:var(--hc)"/>
+        <ellipse cx="216" cy="262" rx="21" ry="38" transform="rotate(-14 216 262)" style="fill:var(--hc)"/>
+        <path d="M80 316 Q78 232 118 208 L182 208 Q222 232 220 316 Z" style="fill:var(--hc)"/>
+        <path d="M100 316 L200 316" stroke-width="10" style="stroke:var(--hs)"/>
+        <path d="M118 278 h64 q7 0 7 7 v25 h-78 v-25 q0-7 7-7z" style="fill:var(--hs)"/>
+        <path d="M138 214 L135 248 M162 214 L165 248" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="135" cy="250" r="3.5" fill="#fff"/><circle cx="165" cy="250" r="3.5" fill="#fff"/>
+        <path d="M150 268 c-9 -7 -14 -14 -9 -19 c4 -4 8 -1 9 2 c1 -3 5 -6 9 -2 c5 5 0 12 -9 19z" fill="#fff"/>
+      </g>
+      <!-- paws -->
+      <circle cx="76" cy="294" r="11" fill="#e3ad7f"/><circle cx="224" cy="294" r="11" fill="#e3ad7f"/>
+      <!-- head -->
+      <circle cx="150" cy="150" r="62" fill="#e3ad7f"/>
+      <ellipse cx="150" cy="174" rx="25" ry="18" fill="#f6dcc2"/>
+      <!-- hood rim -->
+      <circle class="hw" style="transition-delay:.15s;stroke:var(--hs)" cx="150" cy="150" r="67" fill="none" stroke-width="11"/>
+      <!-- face -->
+      <g class="cold">
+        <circle cx="126" cy="146" r="6.5" fill="#3a2230"/><circle cx="128" cy="144" r="2" fill="#fff"/>
+        <circle cx="174" cy="146" r="6.5" fill="#3a2230"/><circle cx="176" cy="144" r="2" fill="#fff"/>
+        <path d="M141 183 q4.5 -4 9 0 q4.5 4 9 0" fill="none" stroke="#3a2230" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M236 200 l12 -6 M240 214 l14 -2 M60 200 l-12 -6 M58 214 l-14 -2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="happy">
+        <path d="M117 148 q9 -11 18 0 M165 148 q9 -11 18 0" fill="none" stroke="#3a2230" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M140 180 q10 12 20 0" fill="#c2415f" stroke="#3a2230" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="113" cy="168" rx="11" ry="6.5" fill="#f58aa8" opacity=".75"/>
+      <ellipse cx="187" cy="168" rx="11" ry="6.5" fill="#f58aa8" opacity=".75"/>
+      <ellipse cx="150" cy="166" rx="7.5" ry="5.5" fill="#3a2230"/>
+    </g>
+  </svg>
+</div>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}
+.chip{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);background:var(--c);cursor:pointer;box-shadow:0 2px 8px -3px #0004}
+.chip[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lbl{text-align:center;font-size:14px;color:var(--soft);margin:0}
+.wear{display:block;width:100%;margin:16px 0 0;min-height:58px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 20px Fredoka,sans-serif;cursor:pointer;box-shadow:0 10px 24px -10px var(--acc);transition:transform .15s}
+.wear:active{transform:scale(.97)}
+.wear:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wear.off{background:var(--card);color:var(--soft);font-size:16px;min-height:48px;box-shadow:none}
+</style>
+<div class="chips" id="chips" role="group" aria-label="Hoodie colour"></div>
+<p class="lbl" id="cname">Blush pink</p>
+<button class="wear" id="wear">Tap to wear your hoodie</button>
+
+<style>
+.note{text-align:center;margin-top:22px;opacity:0;transform:translateY(12px);transition:opacity .6s .5s,transform .6s .5s;visibility:hidden}
+.note.show{opacity:1;transform:none;visibility:visible}
+.wow{font-size:clamp(28px,8vw,38px);line-height:1.1;font-weight:600;margin:0 0 10px;color:var(--acc);text-wrap:balance}
+.sub{margin:0 auto;max-width:34ch;color:var(--ink)}
+.sig{font:700 28px Caveat,cursive;margin:12px 0 0}
+</style>
+<div class="note" id="note" aria-live="polite">
+  <p class="wow">Oh damn, you look so cute, Taiba.</p>
+  <p class="sub">Like, actually so cute. It's warm in there, right? Keep it on as long as you want. It's yours.</p>
+  <p class="sig">— Hisam ♡</p>
+</div>
+
+</main>
+<script>
+{
+const art=document.getElementById('art'),scene=document.getElementById('scene'),btn=document.getElementById('wear'),note=document.getElementById('note'),chips=document.getElementById('chips'),cname=document.getElementById('cname');
+const cols=[['Blush pink','#f7a8c4','#ec84a9'],['Lavender','#c9b3f2','#ad92e6'],['Cream','#fbeed9','#efd6b4'],['Baby blue','#aed6f5','#8cc0ea'],['Cherry','#e8486f','#c92f57']];
+let cur=0,on=false;
+chips.innerHTML=cols.map((c,i)=>`<button class="chip" style="--c:${c[1]}" aria-label="${c[0]}" aria-pressed="${i===0}" data-i="${i}"></button>`).join('');
+chips.addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  cur=+b.dataset.i;const c=cols[cur];
+  art.style.setProperty('--hc',c[1]);art.style.setProperty('--hs',c[2]);
+  cname.textContent=c[0];
+  chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(on)burst(6);
+});
+for(let i=0;i<26;i++){
+  const f=document.createElement('span');f.className='flake';
+  const s=3+Math.random()*5;
+  f.style.cssText=`left:${Math.random()*100}%;--s:${s}px;--d:${5+Math.random()*6}s;--dl:${-Math.random()*10}s;--x:${(Math.random()*60-30)|0}px`;
+  scene.appendChild(f);
+}
+function burst(n){
+  for(let i=0;i<n;i++){
+    const h=document.createElement('span');h.className='heart';h.textContent='♥';
+    h.style.cssText=`left:${30+Math.random()*40}%;--s:${16+Math.random()*18}px;--x:${(Math.random()*140-70)|0}px;animation-delay:${Math.random()*.5}s`;
+    scene.appendChild(h);setTimeout(()=>h.remove(),2600);
+  }
+}
+btn.addEventListener('click',()=>{
+  on=!on;
+  art.classList.toggle('on',on);scene.classList.toggle('on',on);note.classList.toggle('show',on);
+  art.setAttribute('aria-label',on?'The little bear, cosy and happy in the hoodie':'A little bear in the snow, ready for a hoodie');
+  btn.textContent=on?'Take it off (but why would you)':'Tap to wear your hoodie';
+  btn.classList.toggle('off',on);
+  if(on){burst(16);try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
+    setTimeout(()=>note.scrollIntoView({behavior:'smooth',block:'nearest'}),700);}
+});
+}
+</script>
+</body>
+</html>
