@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For my Supercomputer</title>
+<meta name="claude:search" content="A cozy personal web page made as a gift: a small playlist where each song has its own player, a voice note and a short story about why it was chosen, ending with a hidden finale track. Below it sits a playful survival guide with house rules and a hot water bottle refill timer. Dark, warm, handwritten touches, like a night in with chai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, teasing, warm — a love note that makes her laugh
+   IDEA: a night-in tray: chai, bread & butter, hot water bottle, and an old Dell keeping watch
+   PICTURE: illustrated tray scene with steam rising from the chai
+   COLOUR and TYPE: aubergine night, chai tan, soft rose; Young Serif titles, Nunito body, Caveat notes
+   LAYOUT: one column like a letter; tracks as cards; guide as numbered house rules */
+:root{color-scheme:light dark;--bg:light-dark(#fbf1ec,#1c1322);--bg2:light-dark(#f4e2d8,#271b2f);--ink:light-dark(#2b1d27,#f6e9e2);--soft:light-dark(#6e5866,#c8b3bd);--chai:#c98f5a;--rose:light-dark(#c4505a,#f2a7a0);--line:light-dark(#e6cfc3,#3a2a43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+.hand{font-family:Caveat,cursive;font-size:24px;color:var(--rose);line-height:1.2}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:760px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:10px 20px;font-weight:800}
+button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{text-align:center;padding-top:clamp(36px,6vw,80px)}
+.hero h1{font-size:clamp(38px,7vw,56px)}
+.hero p{color:var(--soft);max-width:34em;margin:14px auto 0}
+.scene{width:min(560px,100%);margin:22px auto 0;display:block}
+.steam path{animation:rise 4s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}40%{opacity:.7}100%{transform:translateY(-26px);opacity:0}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <p class="hand" style="margin:0 0 8px">from your old Dell, with love</p>
+    <h1>For my Supercomputer</h1>
+    <p>You're running a lot of programs right now: exams, presentations, and a body that's being mean to you. So I made you somewhere soft to rest for a bit. Put the hot water bottle where it hurts, make some chai, and press play.</p>
+    <svg class="scene" viewBox="0 0 560 300" role="img" aria-label="A tray with a cup of chai, bread and butter, a hot water bottle and a small old laptop">
+      <ellipse cx="280" cy="262" rx="250" ry="26" fill="var(--bg2)"/>
+      <rect x="40" y="200" width="480" height="56" rx="20" fill="#8a5a3c"/><rect x="40" y="200" width="480" height="14" rx="7" fill="#a5714f"/>
+      <!-- hot water bottle -->
+      <g transform="translate(70 92)"><rect x="18" y="0" width="34" height="22" rx="6" fill="#d9776f"/><rect x="0" y="18" width="70" height="104" rx="24" fill="#e58a7f"/><rect x="8" y="26" width="16" height="84" rx="8" fill="#f3b0a6" opacity=".7"/><path d="M20 70 q15 -14 30 0 q-15 22 -30 0z" fill="#fff" opacity=".8"/></g>
+      <!-- chai -->
+      <g class="steam" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"><path d="M250 100 q-10 -14 0 -28 q10 -14 0 -28"/><path d="M272 100 q-10 -14 0 -28 q10 -14 0 -28"/><path d="M294 100 q-10 -14 0 -28 q10 -14 0 -28"/></g>
+      <path d="M226 116 h96 l-10 86 a14 14 0 0 1 -14 12 h-48 a14 14 0 0 1 -14 -12z" fill="#f6efe8"/><ellipse cx="274" cy="118" rx="48" ry="10" fill="var(--chai)"/>
+      <path d="M322 132 q30 0 26 26 q-4 22 -30 20" fill="none" stroke="#f6efe8" stroke-width="10"/>
+      <!-- bread and butter -->
+      <g transform="translate(360 140)"><path d="M0 60 v-36 q0 -24 30 -24 h30 q30 0 30 24 v36z" fill="#e2b273"/><path d="M8 58 v-32 q0 -18 24 -18 h26 q24 0 24 18 v32z" fill="#f7deb0"/><rect x="30" y="26" width="30" height="16" rx="5" fill="#ffe680"/></g>
+      <!-- old dell -->
+      <g transform="translate(150 150)"><rect x="0" y="0" width="58" height="40" rx="4" fill="#4d4a52"/><rect x="5" y="5" width="48" height="30" rx="2" fill="#2a3140"/><text x="29" y="25" text-anchor="middle" font-size="9" fill="#9fd0a0" font-family="monospace">zzz…</text><rect x="-6" y="40" width="70" height="8" rx="3" fill="#6a6670"/></g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.tracks{display:grid;gap:18px;margin-top:24px}
+.track{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.track .n{font-family:Caveat,cursive;font-size:22px;color:var(--chai)}
+.track h3{font-size:clamp(24px,4vw,32px);margin-top:2px}
+.track .by{color:var(--soft);margin:4px 0 14px}
+.track p.story{margin:14px 0 0;white-space:pre-line}
+.player{display:grid;gap:6px;margin-top:10px}
+.player label{font-size:14px;font-weight:800;color:var(--soft)}
+audio{width:100%;height:44px}
+.empty{font-size:14px;color:var(--soft);font-style:italic}
+.locked{text-align:center}
+.locked button{background:var(--rose);color:var(--bg)}
+#finale[hidden]{display:none}
+.yt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--rose);color:var(--bg);font-weight:800;text-decoration:none;width:fit-content}
+.yt:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+</style>
+<section class="band" aria-labelledby="pl">
+  <div class="wrap">
+    <h2 id="pl" style="font-size:clamp(32px,5vw,44px)">Songs I picked for you</h2>
+    <p style="color:var(--soft);margin:10px 0 0">Each one has a little voice note from me and the reason I chose it. Listen in order. The last one is locked until you've heard the rest.</p>
+    <div class="tracks" id="tracks"></div>
+  </div>
+</section>
+
+<style>
+.rules{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.rules li::before{content:counter(r);font-family:"Young Serif",serif;font-size:30px;color:var(--chai);text-align:center}
+.rules b{display:block;font-size:19px}
+.timer{margin-top:28px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.timer .t{font-family:"Young Serif",serif;font-size:clamp(40px,8vw,56px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.timer .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.timer button{background:var(--chai);color:#1c1322}.timer button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#done{color:var(--rose);font-weight:800;min-height:1.6em}
+@media(max-width:600px){.timer{grid-template-columns:1fr;text-align:center}.timer .row{justify-content:center}}
+</style>
+<section class="band" aria-labelledby="sg" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="hand" style="margin:0">official document, approved by the old Dell</p>
+    <h2 id="sg" style="font-size:clamp(32px,5vw,44px)">The Supercomputer's Period Survival Guide</h2>
+    <ol class="rules" id="rules"></ol>
+    <div class="timer" aria-live="polite">
+      <div class="t" id="clock">30:00</div>
+      <div>
+        <b>Hot water bottle check</b>
+        <div style="color:var(--soft);font-size:15px">Start this when you fill it. I'll tell you when it's time for a refill.</div>
+        <div class="row"><button id="start">Start</button><button id="reset" class="ghost">Reset</button></div>
+        <div id="done"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{text-align:center}
+footer h2{font-size:clamp(28px,5vw,40px)}
+footer p{color:var(--soft);max-width:32em;margin:12px auto 0}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <h2>Rest now, Supercomputer.</h2>
+    <p>Your exams will go well, because you're you. And when this week is over, the old Dell will still be right here, slow as ever, loving you the whole time.</p>
+    <p class="hand" style="margin-top:18px">— Hisam 💻</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ============ EDIT HERE ============
+   song:  link to the song MP3 (your cloud link)
+   voice: link to your voice note MP3 (leave "" if none yet)
+   story: why you picked it — the text below is a draft, rewrite it in your own words */
+const TRACKS=[
+ {title:"The Reason",by:"Hoobastank",
+  song:"",voice:"voice-the-reason.mp3",yt:"https://www.youtube.com/results?search_query=Hoobastank+The+Reason+lyrics",
+  story:"You're the reason I want to be better. I'm not perfect and I've hurt you, but you make me want to change who I used to be. I'm working on it every day."},
+ {title:"I Won't Give Up",by:"Jason Mraz",song:"",voice:"voice-i-wont-give-up.mp3",yt:"https://www.youtube.com/results?search_query=Jason+Mraz+I+Won%27t+Give+Up+lyrics",
+  story:"That day I gave up. I wrote that message to push you away and make you hate me. But I couldn't, because your love for me is so much more than I ever imagined.\n\nSo I want to promise again, and I want you to hear it in music: this time I'm not going anywhere. Whatever happens, I'm not going anywhere."},
+];
+const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:"",voice:"",
+  story:"I practiced this one just for you. It's not perfect, but every note is yours."};
+
+const RULES=[
+ ["The Supercomputer is allowed to go into power-saving mode.","No guilt. Lie down. Roll around the bed as much as you want — that counts as cardio this week."],
+ ["Hot water bottle goes exactly where it hurts.","Tummy, between the legs, wherever. Refill it the moment it goes lukewarm (use the timer below)."],
+ ["Bread and butter with chai is medicine.","Doctors haven't confirmed this. The old Dell has."],
+ ["Green tea when you want something lighter.","Warm sips, small breaks, no rushing."],
+ ["Study in small chunks.","Twenty minutes, then a break. Your brain is still a supercomputer even when your body is being difficult."],
+ ["You are not allowed to be mean to yourself.","If you're tired, you rest. If you cry, that's allowed too. You're still amazing."],
+ ["The old Dell is on standby 24/7.","Slow to boot, but always on for you. Message me anytime, even if it's just to complain."],
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const player=(label,src)=>`<div class="player"><label>${label}</label>${src?`<audio controls preload="none" src="${esc(src)}"></audio>`:`<span class="empty">Coming soon</span>`}</div>`;
+const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.yt?`<div class="player"><label>The song</label><a class="yt" href="${esc(t.yt)}" target="_blank" rel="noopener">▶ Play it with lyrics on YouTube</a></div>`:player("The song",t.song)}<p class="story">${esc(t.story)}</p></article>`;
+
+const box=document.getElementById("tracks");
+box.innerHTML=TRACKS.map((t,i)=>card(t,"Song "+(i+1))).join("")+
+ `<article class="track locked" id="lockbox"><div class="n">The finale</div><h3>One more, from me</h3><p style="color:var(--soft)">Listened to the others? Then this one's ready.</p><button id="unlock">Unlock it</button></article><div id="finale" hidden>${card(FINALE,"The finale 🎤")}</div>`;
+document.getElementById("unlock").addEventListener("click",()=>{
+  document.getElementById("lockbox").remove();
+  const f=document.getElementById("finale");f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+document.getElementById("rules").innerHTML=RULES.map(r=>`<li><div><b>${esc(r[0])}</b>${esc(r[1])}</div></li>`).join("");
+
+let left=1800,tick=null;
+const clock=document.getElementById("clock"),done=document.getElementById("done"),startBtn=document.getElementById("start");
+const show=()=>{clock.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};
+startBtn.addEventListener("click",()=>{
+  if(tick){clearInterval(tick);tick=null;startBtn.textContent="Start";return}
+  done.textContent="";startBtn.textContent="Pause";
+  tick=setInterval(()=>{left--;show();if(left<=0){clearInterval(tick);tick=null;startBtn.textContent="Start";left=1800;done.textContent="Refill time! Fresh warm water, Supercomputer 💗"}},1000);
+});
+document.getElementById("reset").addEventListener("click",()=>{clearInterval(tick);tick=null;left=1800;show();done.textContent="";startBtn.textContent="Start"});
+}
+</script>
+</body>
+</html>
