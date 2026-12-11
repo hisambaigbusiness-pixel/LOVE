@@ -74,6 +74,7 @@ audio{width:100%;height:44px}
 .locked button{background:var(--rose);color:var(--bg)}
 #finale[hidden]{display:none}
 .yt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--rose);color:var(--bg);font-weight:800;text-decoration:none;width:fit-content}
+.yt.sp{background:#1db954;color:#0b1a10}
 .yt:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 </style>
 <section class="band" aria-labelledby="pl">
@@ -134,9 +135,9 @@ footer p{color:var(--soft);max-width:32em;margin:12px auto 0}
    story: why you picked it — the text below is a draft, rewrite it in your own words */
 const TRACKS=[
  {title:"The Reason",by:"Hoobastank",
-  song:"",voice:"voice-the-reason.mp3",yt:"https://www.youtube.com/results?search_query=Hoobastank+The+Reason+lyrics",
+  song:"",voice:"voice-the-reason.mp3",yt:"https://www.youtube.com/results?search_query=Hoobastank+The+Reason+lyrics",sp:"https://open.spotify.com/search/Hoobastank%20The%20Reason",
   story:"You're the reason I want to be better. I'm not perfect and I've hurt you, but you make me want to change who I used to be. I'm working on it every day."},
- {title:"I Won't Give Up",by:"Jason Mraz",song:"",voice:"voice-i-wont-give-up.mp3",yt:"https://www.youtube.com/results?search_query=Jason+Mraz+I+Won%27t+Give+Up+lyrics",
+ {title:"I Won't Give Up",by:"Jason Mraz",song:"",voice:"voice-i-wont-give-up.mp3",yt:"https://www.youtube.com/results?search_query=Jason+Mraz+I+Won%27t+Give+Up+lyrics",sp:"https://open.spotify.com/search/Jason%20Mraz%20I%20Won%27t%20Give%20Up",
   story:"That day I gave up. I wrote that message to push you away and make you hate me. But I couldn't, because your love for me is so much more than I ever imagined.\n\nSo I want to promise again, and I want you to hear it in music: this time I'm not going anywhere. Whatever happens, I'm not going anywhere."},
 ];
 const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:"",voice:"",
@@ -154,7 +155,7 @@ const RULES=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const player=(label,src)=>`<div class="player"><label>${label}</label>${src?`<audio controls preload="none" src="${esc(src)}"></audio>`:`<span class="empty">Coming soon</span>`}</div>`;
-const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.yt?`<div class="player"><label>The song</label><a class="yt" href="${esc(t.yt)}" target="_blank" rel="noopener">▶ Play it with lyrics on YouTube</a></div>`:player("The song",t.song)}<p class="story">${esc(t.story)}</p></article>`;
+const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.yt?`<div class="player"><label>The song</label><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="yt" href="${esc(t.yt)}" target="_blank" rel="noopener">▶ YouTube, with lyrics</a>${t.sp?`<a class="yt sp" href="${esc(t.sp)}" target="_blank" rel="noopener">▶ Spotify</a>`:""}</div></div>`:player("The song",t.song)}<p class="story">${esc(t.story)}</p></article>`;
 
 const box=document.getElementById("tracks");
 box.innerHTML=TRACKS.map((t,i)=>card(t,"Song "+(i+1))).join("")+
