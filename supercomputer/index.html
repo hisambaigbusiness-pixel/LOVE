@@ -212,7 +212,7 @@ footer p{color:var(--soft);max-width:32em;margin:12px auto 0}
   <div class="wrap">
     <svg class="smiley" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#f7c6bd"/><circle cx="23" cy="27" r="3.2" fill="#2b1d27"/><circle cx="41" cy="27" r="3.2" fill="#2b1d27"/><path d="M21 38 q11 10 22 0" stroke="#2b1d27" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="17" cy="36" r="4" fill="#f2a7a0" opacity=".8"/><circle cx="47" cy="36" r="4" fill="#f2a7a0" opacity=".8"/></svg>
     <h2>Heyyy, I hope I was able to put a small smile on your face 🙂</h2>
-    <p>Your exams will go well, because you're you. And when this week is over, the old Dell will still be right here, slow as ever, loving you the whole time.</p>
+    <p>Your exams will go well, because you're you. And the old Dell will still be right here, slow as ever, loving you the whole time.</p>
     <p class="hand" style="margin-top:18px">— Hisam 💻</p>
     <button id="bored" style="margin-top:26px;background:var(--chai);color:#1c1322">Bored? Tap to play a cute little game 🎮</button>
   </div>
@@ -278,7 +278,7 @@ const TRACKS=[
  {title:"I Won't Give Up",by:"Jason Mraz",song:"",voice:"voice-i-wont-give-up.mp3",yt:"https://youtu.be/TdN5GyTl8K0?si=nOVULcBrPWNPrcTc",ytid:"TdN5GyTl8K0",
   story:"That day I gave up. I wrote that message to push you away and make you hate me. But I couldn't, because your love for me is so much more than I ever imagined.\n\nSo I want to promise again, and I want you to hear it in music: this time I'm not going anywhere. Whatever happens, I'm not going anywhere."},
 ];
-const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:"all-of-me-cover.mp3",voice:"",
+const FINALE={title:"All of Me",by:"John Legend — played by the phata hua speaker of your old Dell",song:"all-of-me-cover.mp3",voice:"",
   story:"I practiced this one just for you. It's not perfect, but every note is yours.",
   notes:[ // [seconds into your cover, your line] — change the times to fit your take
    [3,"Okay, deep breath. Here goes 🎤"],
@@ -355,7 +355,7 @@ const navLinks=[...document.querySelectorAll('.jump a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const bar=a.parentElement;bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}}),{rootMargin:'-40% 0px -55% 0px'});
 ['songs','smile','ideas','little','end'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
 
-const GN=["This one's for how fast your brain works.","This one's for your laugh.","This one's for getting through exam week.","This one's for being strong today, even when it hurts.","This one's for the little girl in the purple scarf.","This one's for resting without feeling guilty.","This one's for how clearly you explain everything.","This one's just because.","This one's for being exactly you."];
+const GN=["This one's for how fast your brain works.","This one's for your laugh.","This one's for all the hard work you're putting into your exams.","This one's for being strong today, even when it hurts.","This one's for the little girl in the purple scarf.","This one's for resting without feeling guilty.","This one's for how clearly you explain everything.","This one's just because.","This one's for being exactly you."];
 const gsvg=document.getElementById('gsvg'),plot=document.getElementById('plot'),gnote=document.getElementById('gnote'),ghint=document.getElementById('ghint'),replant=document.getElementById('replant');
 const PET=["#f2a7a0","#f7c6bd","#e58a7f","#c9a7f2","#ffd27a","#f5b8d0"];
 let gc=0;
