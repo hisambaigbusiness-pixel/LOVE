@@ -46,6 +46,13 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-o
 @keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}100%{opacity:0;transform:translate(-26px,120px) rotate(160deg)}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 .bl{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.bl summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--rose)}
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(20,10,22,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .45s ease}
+.pop.open{opacity:1;pointer-events:auto}
+.pop .card{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:18px;max-width:340px;width:100%;text-align:center;transform:translateY(16px) scale(.97);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pop.open .card{transform:none}
+.pop img{display:block;width:100%;max-height:52vh;object-fit:cover;object-position:top;border-radius:18px}
+.pop p{font-family:Caveat,cursive;font-size:30px;line-height:1.15;color:var(--rose);margin:14px 4px 12px}
+.pop button{background:var(--rose);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -164,6 +171,14 @@ footer p{color:var(--soft);max-width:32em;margin:12px auto 0}
   </div>
 </footer>
 
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt">
+  <div class="card">
+    <img src="bow.jpg" alt="Hisam taking a bow">
+    <p id="popt">Paish hai mera chota sa gaana aapke liye 🎤</p>
+    <button id="popgo">Play it 💗</button>
+  </div>
+</div>
+
 <script>
 {
 /* ============ EDIT HERE ============
@@ -198,10 +213,16 @@ const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.t
 const box=document.getElementById("tracks");
 box.innerHTML=TRACKS.map((t,i)=>card(t,"Song "+(i+1))).join("")+
  `<article class="track locked" id="lockbox"><div class="n">The finale</div><h3>One more, from me</h3><p style="color:var(--soft)">Listened to the others? Then this one's ready.</p><button id="unlock">Unlock it</button></article><div id="finale" hidden>${card(FINALE,"The finale 🎤")}</div>`;
-document.getElementById("unlock").addEventListener("click",()=>{
-  document.getElementById("lockbox").remove();
-  const f=document.getElementById("finale");f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"start"});
-});
+const pop=document.getElementById("pop");
+document.getElementById("unlock").addEventListener("click",()=>{pop.classList.add("open");document.getElementById("popgo").focus()});
+const reveal=()=>{
+  pop.classList.remove("open");
+  const lb=document.getElementById("lockbox");if(lb)lb.remove();
+  const f=document.getElementById("finale");f.hidden=false;setTimeout(()=>f.scrollIntoView({behavior:"smooth",block:"start"}),250);
+};
+document.getElementById("popgo").addEventListener("click",reveal);
+pop.addEventListener("click",e=>{if(e.target===pop)reveal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pop.classList.contains("open"))reveal()});
 
 document.getElementById("rules").innerHTML=RULES.map(r=>`<li><div><b>${esc(r[0])}</b>${esc(r[1])}</div></li>`).join("");
 
