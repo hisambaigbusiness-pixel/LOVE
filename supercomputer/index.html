@@ -192,7 +192,7 @@ const TRACKS=[
  {title:"I Won't Give Up",by:"Jason Mraz",song:"",voice:"voice-i-wont-give-up.mp3",yt:"https://youtu.be/TdN5GyTl8K0?si=nOVULcBrPWNPrcTc",sp:"https://open.spotify.com/track/53QF56cjZA9RTuuMZDrSA6",
   story:"That day I gave up. I wrote that message to push you away and make you hate me. But I couldn't, because your love for me is so much more than I ever imagined.\n\nSo I want to promise again, and I want you to hear it in music: this time I'm not going anywhere. Whatever happens, I'm not going anywhere."},
 ];
-const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:"",voice:"",
+const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:"all-of-me-cover.mp3",voice:"",
   story:"I practiced this one just for you. It's not perfect, but every note is yours.",
   bloopers:[["Blooper 1","blooper-1.mp3"],["Blooper 2 (the long one)","blooper-2.mp3"],["Blooper 3","blooper-3.mp3"]]};
 
@@ -208,7 +208,7 @@ const RULES=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const player=(label,src)=>`<div class="player"><label>${label}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></label>${src?`<audio controls preload="none" src="${esc(src)}"></audio>`:`<span class="empty">Coming soon</span>`}</div>`;
-const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.yt?`<div class="player"><label>The song</label><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="yt" href="${esc(t.yt)}" target="_blank" rel="noopener">▶ YouTube, with lyrics</a>${t.sp?`<a class="yt sp" href="${esc(t.sp)}" target="_blank" rel="noopener">▶ Spotify</a>`:""}</div></div>`:player("The song",t.song)}<p class="story">${esc(t.story)}</p>${t.bloopers?`<details class="bl"><summary>Bonus: the bloopers 🙈</summary>${t.bloopers.map(b=>player(esc(b[0]),b[1])).join("")}</details>`:""}</article>`;
+const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.yt?`<div class="player"><label>The song</label><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="yt" href="${esc(t.yt)}" target="_blank" rel="noopener">▶ YouTube, with lyrics</a>${t.sp?`<a class="yt sp" href="${esc(t.sp)}" target="_blank" rel="noopener">▶ Spotify</a>`:""}</div></div>`:player(t.bloopers?"My cover":"The song",t.song)}<p class="story">${esc(t.story)}</p>${t.bloopers?`<details class="bl"><summary>Bonus: the bloopers 🙈</summary>${t.bloopers.map(b=>player(esc(b[0]),b[1])).join("")}</details>`:""}</article>`;
 
 const box=document.getElementById("tracks");
 box.innerHTML=TRACKS.map((t,i)=>card(t,"Song "+(i+1))).join("")+
