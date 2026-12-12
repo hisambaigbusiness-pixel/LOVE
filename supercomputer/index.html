@@ -57,6 +57,9 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-o
 .notes{margin-top:14px;min-height:5.2em;display:grid;place-items:center;text-align:center;padding:14px 10px;border-radius:18px;background:light-dark(#fff7f2,#1f1526);border:1px dashed var(--line)}
 #note{margin:0;font-family:Caveat,cursive;font-size:clamp(24px,5.5vw,30px);line-height:1.2;color:var(--rose);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 #note.out{opacity:0;transform:translateY(6px)}
+.smile{margin-top:22px}.smile button{background:var(--chai);color:#1c1322}
+#smileOut{min-height:3.2em;max-width:30em;margin:14px auto 0;font-size:18px;color:var(--ink);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+#smileOut.out{opacity:0;transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -74,9 +77,9 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-o
   <div class="wrap">
     <p class="hand" style="margin:0 0 8px">from your old Dell, with love</p>
     <h1>For my Supercomputer</h1>
-    <p>You're running a lot of programs right now: exams, presentations, and a body that's being mean to you. Glad you took the painkillers 💗 Now the rest of the treatment: chai with bread and butter, the hot water bottle right where it hurts, a warm blanket, and bed.</p>
+    <p>You're running a lot of programs right now: exams, presentations, and a body that's being mean to you. Glad you took the painkillers 💗 Maybe some chai with bread and butter, the hot water bottle, a warm blanket… or none of it. Just ideas. You know what works for you way better than I do.</p>
     <p>And let your worries go for a little while. I know I caused a lot of them, and I'm truly sorry, Taibu. I can't undo it, but I'm working on being better, not just saying it. Whatever you're feeling toward me right now, I'm still here, and I'll keep loving you. 🤍</p>
-    <p>So I made you somewhere soft to rest. Get cozy and press play.</p>
+    <p>So I made you a soft little corner to visit whenever you feel like it.</p>
     <svg class="scene" viewBox="0 0 560 300" role="img" aria-label="A tray with a cup of chai, bread and butter, a hot water bottle and a small old laptop">
       <ellipse cx="280" cy="262" rx="250" ry="26" fill="var(--bg2)"/>
       <rect x="40" y="200" width="480" height="56" rx="20" fill="#8a5a3c"/><rect x="40" y="200" width="480" height="14" rx="7" fill="#a5714f"/>
@@ -133,6 +136,7 @@ audio{width:100%;height:44px}
     <ellipse class="petal" cx="88" cy="62" rx="4" ry="2.4" fill="#f2a7a0"/>
   </svg>
   <p class="hand" style="margin:10px 0 0">I can't hand you real ones yet, so here's a small one</p>
+  <div class="smile"><button id="smileBtn">Need a smile? Tap me</button><p id="smileOut" aria-live="polite"></p></div>
 </section>
 
 <style>
@@ -149,14 +153,15 @@ audio{width:100%;height:44px}
 </style>
 <section class="band" aria-labelledby="sg" style="background:var(--bg2)">
   <div class="wrap">
-    <p class="hand" style="margin:0">official document, approved by the old Dell</p>
-    <h2 id="sg" style="font-size:clamp(32px,5vw,44px)">The Supercomputer's Period Survival Guide</h2>
+    <p class="hand" style="margin:0">just ideas, skip any of them</p>
+    <h2 id="sg" style="font-size:clamp(32px,5vw,44px)">A few soft ideas for the Supercomputer</h2>
+    <p style="color:var(--soft);margin:10px 0 0">None of these are rules. You know your body best, so keep whatever helps and ignore the rest.</p>
     <ol class="rules" id="rules"></ol>
     <div class="timer" aria-live="polite">
       <div class="t" id="clock">30:00</div>
       <div>
-        <b>Hot water bottle check</b>
-        <div style="color:var(--soft);font-size:15px">Start this when you fill it. I'll tell you when it's time for a refill.</div>
+        <b>Hot water bottle timer (optional)</b>
+        <div style="color:var(--soft);font-size:15px">Only if you'd like a little reminder to refill it.</div>
         <div class="row"><button id="start">Start</button><button id="reset" class="ghost">Reset</button></div>
         <div id="done"></div>
       </div>
@@ -210,13 +215,13 @@ const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:
   bloopers:[["Blooper 1: the sudden stop","blooper-1.mp3"],["Blooper 2: words? what words","blooper-2.mp3"],["Blooper 3: let's try again","blooper-3.mp3"]]};
 
 const RULES=[
- ["The Supercomputer is allowed to go into power-saving mode.","No guilt. Lie down. Roll around the bed as much as you want — that counts as cardio this week."],
- ["Hot water bottle goes exactly where it hurts.","Tummy, between the legs, wherever. Refill it the moment it goes lukewarm (use the timer below)."],
- ["Bread and butter with chai is medicine.","Doctors haven't confirmed this. The old Dell has."],
- ["Green tea when you want something lighter.","Warm sips, small breaks, no rushing."],
- ["Study in small chunks.","Twenty minutes, then a break. Your brain is still a supercomputer even when your body is being difficult."],
- ["You are not allowed to be mean to yourself.","If you're tired, you rest. If you cry, that's allowed too. You're still amazing."],
- ["The old Dell is on standby 24/7.","Slow to boot, but always on for you. Message me anytime, even if it's just to complain."],
+ ["Power-saving mode is always an option.","Rest as much as you want. Rolling around the bed definitely counts as cardio."],
+ ["The hot water bottle, if it helps.","Wherever it hurts. There's a little timer below if you'd like a refill reminder."],
+ ["Bread and butter with chai?","Just a thought. Science hasn't confirmed it's medicine, but the old Dell strongly believes it."],
+ ["Or green tea. Or nothing at all.","Whatever feels good today is the right choice."],
+ ["Study in small bits, if you can.","And if today isn't the day, that's okay too. You're still a supercomputer."],
+ ["Be gentle with yourself.","Tired? Rest. Want to cry? That's okay. You're still amazing."],
+ ["The old Dell is on standby.","Slow to boot, but always on for you. Message me if you feel like it, and if you don't, I'm still here."],
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -245,7 +250,7 @@ const show=()=>{clock.textContent=String(Math.floor(left/60)).padStart(2,"0")+":
 startBtn.addEventListener("click",()=>{
   if(tick){clearInterval(tick);tick=null;startBtn.textContent="Start";return}
   done.textContent="";startBtn.textContent="Pause";
-  tick=setInterval(()=>{left--;show();if(left<=0){clearInterval(tick);tick=null;startBtn.textContent="Start";left=1800;done.textContent="Refill time! Fresh warm water, Supercomputer 💗"}},1000);
+  tick=setInterval(()=>{left--;show();if(left<=0){clearInterval(tick);tick=null;startBtn.textContent="Start";left=1800;done.textContent="Maybe time for some fresh warm water? Only if you want 💗"}},1000);
 });
 document.getElementById("reset").addEventListener("click",()=>{clearInterval(tick);tick=null;left=1800;show();done.textContent="";startBtn.textContent="Start"});
 
@@ -265,6 +270,11 @@ if(cov&&noteEl){let cur=-1;const N=FINALE.notes;
   cov.addEventListener('timeupdate',()=>{let i=-1;for(let k=0;k<N.length;k++)if(cov.currentTime>=N[k][0])i=k;
     if(i!==cur&&i>=0){cur=i;noteEl.classList.add('out');setTimeout(()=>{noteEl.textContent=N[i][1];noteEl.classList.remove('out')},450)}});
 }
+
+const SMILES=["Fun fact: the old Dell takes 4 minutes to open Chrome and 0 seconds to miss you.","Supercomputer status: 100% brilliant, 0% required to be productive today.","Bread and butter is basically a hug you can eat.","If cramps were a person, I'd fight them. I'd lose. But I'd fight them.","Loading a compliment… 3%… 17%… sorry, old Dell. You're amazing. ✓","You're cute even when you're grumpy. Maybe extra cute.","Your hot water bottle is officially jealous of how much I miss you.","Breaking news: local girl is still the smartest person in every room, even from bed."];
+let si=-1;const sOut=document.getElementById("smileOut");
+document.getElementById("smileBtn").addEventListener("click",()=>{let n;do{n=Math.floor(Math.random()*SMILES.length)}while(n===si&&SMILES.length>1);si=n;
+  sOut.classList.add("out");setTimeout(()=>{sOut.textContent=SMILES[n];sOut.classList.remove("out")},250)});
 }
 </script>
 </body>
