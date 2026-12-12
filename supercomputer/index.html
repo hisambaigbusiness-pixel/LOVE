@@ -54,6 +54,9 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-o
 .pop p{font-family:Caveat,cursive;font-size:30px;line-height:1.15;color:var(--rose);margin:14px 4px 12px}
 .pop button{background:var(--rose);color:var(--bg)}
 .vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 18px 40px -26px #000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.alt{font-size:13px;color:var(--soft);margin-top:4px}
+.notes{margin-top:14px;min-height:5.2em;display:grid;place-items:center;text-align:center;padding:14px 10px;border-radius:18px;background:light-dark(#fff7f2,#1f1526);border:1px dashed var(--line)}
+#note{margin:0;font-family:Caveat,cursive;font-size:clamp(24px,5.5vw,30px);line-height:1.2;color:var(--rose);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+#note.out{opacity:0;transform:translateY(6px)}
 </style>
 </head>
 <body>
@@ -195,6 +198,13 @@ const TRACKS=[
 ];
 const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:"all-of-me-cover.mp3",voice:"",
   story:"I practiced this one just for you. It's not perfect, but every note is yours.",
+  notes:[ // [seconds into your cover, your line] — change the times to fit your take
+   [3,"Supercomputer, this one's for you 💻"],
+   [45,"Yes, I practiced. Yes, there were bloopers. Scroll down 🙈"],
+   [95,"Every shaky note in here is shaky because it's for you."],
+   [145,"The fastest, smartest, kindest mind I know. And somehow you chose this old Dell."],
+   [195,"I know I hurt you so much, but I want to fill you with love till I help you heal all the hurt I caused."],
+   [250,"Rest now, Taibu. I'm right here. 🤍"]],
   bloopers:[["Blooper 1","blooper-1.mp3"],["Blooper 2 (the long one)","blooper-2.mp3"],["Blooper 3","blooper-3.mp3"]]};
 
 const RULES=[
@@ -209,7 +219,7 @@ const RULES=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const player=(label,src)=>`<div class="player"><label>${label}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></label>${src?`<audio controls preload="none" src="${esc(src)}"></audio>`:`<span class="empty">Coming soon</span>`}</div>`;
-const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.ytid?`<div class="player"><label>The song</label><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(t.ytid)}?rel=0&playsinline=1" title="${esc(t.title)} lyric video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt" href="${esc(t.yt)}" target="_blank" rel="noopener">Video not playing? Open it on YouTube</a></div>`:player(t.bloopers?"My cover":"The song",t.song)}<p class="story">${esc(t.story)}</p>${t.bloopers?`<details class="bl"><summary>Bonus: the bloopers 🙈</summary>${t.bloopers.map(b=>player(esc(b[0]),b[1])).join("")}</details>`:""}</article>`;
+const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.ytid?`<div class="player"><label>The song</label><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(t.ytid)}?rel=0&playsinline=1" title="${esc(t.title)} lyric video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt" href="${esc(t.yt)}" target="_blank" rel="noopener">Video not playing? Open it on YouTube</a></div>`:player(t.bloopers?"My cover":"The song",t.song)}${t.notes?`<div class="notes" aria-live="polite"><p id="note">Press play. I'll be whispering along 🤍</p></div>`:""}<p class="story">${esc(t.story)}</p>${t.bloopers?`<details class="bl"><summary>Bonus: the bloopers 🙈</summary>${t.bloopers.map(b=>player(esc(b[0]),b[1])).join("")}</details>`:""}</article>`;
 
 const box=document.getElementById("tracks");
 box.innerHTML=TRACKS.map((t,i)=>card(t,"Song "+(i+1))).join("")+
@@ -247,6 +257,12 @@ document.addEventListener('play',e=>{
 },true);
 const stop=e=>{if(e.target.tagName!=='AUDIO')return;e.target.closest('.player')?.classList.remove('on');e.target.closest('.track')?.classList.remove('playing')};
 document.addEventListener('pause',stop,true);document.addEventListener('ended',stop,true);
+
+const cov=document.querySelector('audio[src="all-of-me-cover.mp3"]'),noteEl=document.getElementById('note');
+if(cov&&noteEl){let cur=-1;const N=FINALE.notes;
+  cov.addEventListener('timeupdate',()=>{let i=-1;for(let k=0;k<N.length;k++)if(cov.currentTime>=N[k][0])i=k;
+    if(i!==cur&&i>=0){cur=i;noteEl.classList.add('out');setTimeout(()=>{noteEl.textContent=N[i][1];noteEl.classList.remove('out')},450)}});
+}
 }
 </script>
 </body>
