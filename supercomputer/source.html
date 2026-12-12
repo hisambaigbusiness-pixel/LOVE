@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>supercomputer.exe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* A fake build log that looks serious, then turns out to be a love note. */
+:root{--bg:#0b0f14;--ink:#c9d4e0;--dim:#5d6b7a;--ok:#7ee0a0;--warn:#f2c46b;--key:#8ab4ff;--str:#f2a7a0;--rose:#f2a7a0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
+body{font:13px/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+.bar{position:fixed;inset:0 0 auto 0;height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#121821;border-bottom:1px solid #1d2632;z-index:2}
+.bar i{width:11px;height:11px;border-radius:50%;display:block}.bar span{margin-left:8px;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log{position:absolute;inset:34px 0 0 0;overflow:auto;padding:14px 14px 120px;white-space:pre-wrap;word-break:break-word}
+.k{color:var(--key)}.s{color:var(--str)}.c{color:var(--dim)}.o{color:var(--ok)}.w{color:var(--warn)}
+.cur{display:inline-block;width:8px;height:14px;background:var(--ink);vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.prog{color:var(--ok)}
+#reveal{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 40%,#2a1830,#0b0f14 70%);opacity:0;pointer-events:none;transition:opacity 1.2s ease;z-index:5;text-align:center}
+#reveal.on{opacity:1;pointer-events:auto}
+#reveal h1{font:700 clamp(40px,11vw,64px)/1.05 Caveat,cursive;color:var(--rose);margin:0 0 10px}
+#reveal p{font-family:system-ui,sans-serif;font-size:17px;color:#f6e9e2;max-width:28em;margin:0 auto 22px;line-height:1.5}
+#reveal a{display:inline-flex;align-items:center;min-height:46px;padding:10px 24px;border-radius:999px;background:var(--rose);color:#1c1322;font:800 16px system-ui,sans-serif;text-decoration:none}
+#skip{position:fixed;right:12px;bottom:12px;z-index:3;background:#121821;color:var(--dim);border:1px solid #1d2632;border-radius:999px;padding:10px 16px;font:12px "JetBrains Mono",monospace;min-height:40px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>root@old-dell:~/projects/supercomputer — build</span></div>
+<div id="log" aria-live="off"></div>
+<button id="skip">skip ▸</button>
+<div id="reveal" role="dialog" aria-label="Build finished">
+  <div>
+    <h1>Gotcha, Supercomputer 💻</h1>
+    <p>All that scary code was just your old Dell trying to look smart. It's really just a little something I made for you.</p>
+    <a href="./">Open it 💗</a>
+  </div>
+</div>
+<script>
+{
+const L=[
+'<span class="c">$</span> sudo ./build.sh --target=supercomputer --mode=gentle',
+'<span class="c">[sudo] password for hisam: ********</span>',
+'Initializing build environment…',
+'<span class="c">  kernel: </span>OldDell-OS 2.0.1-slow (x86_64, 1 working fan)',
+'<span class="c">  cpu:    </span>1 core @ 0.9 GHz <span class="w">(thermal throttling: always)</span>',
+'<span class="c">  ram:    </span>2 GB <span class="c">(1.9 GB used by thoughts of you)</span>',
+'',
+'<span class="k">import</span> { patience, chai, breadAndButter } <span class="k">from</span> <span class="s">"./kitchen"</span>;',
+'<span class="k">import</span> { hotWaterBottle } <span class="k">from</span> <span class="s">"./bedroom"</span>;',
+'<span class="k">import</span> { apology, effort, love } <span class="k">from</span> <span class="s">"./old-dell/heart"</span>;',
+'<span class="k">import</span> * <span class="k">as</span> songs <span class="k">from</span> <span class="s">"./playlist/handpicked"</span>;',
+'',
+'<span class="k">const</span> target = {',
+'  name: <span class="s">"Supercomputer"</span>,',
+'  speed: <span class="s">"talks faster than I can boot"</span>,',
+'  understanding: Infinity,',
+'  currentStatus: [<span class="s">"exams"</span>, <span class="s">"presentations"</span>, <span class="s">"cramps"</span>],',
+'};',
+'',
+'<span class="k">function</span> <span class="k">comfort</span>(her) {',
+'  <span class="k">const</span> ideas = [chai, breadAndButter, hotWaterBottle, <span class="s">"blanket"</span>, <span class="s">"bed"</span>];',
+'  <span class="k">return</span> ideas.map(i => suggest(i, { pressure: 0, optional: <span class="k">true</span> }));',
+'}',
+'',
+'<span class="k">async function</span> <span class="k">makeAmends</span>() {',
+'  <span class="k">await</span> apology.say({ times: 1, sincere: <span class="k">true</span> });',
+'  <span class="k">while</span> (<span class="k">true</span>) { <span class="k">await</span> effort.showUp({ daily: <span class="k">true</span>, quietly: <span class="k">true</span> }); }',
+'}',
+'',
+'<span class="k">export default async function</span> <span class="k">build</span>() {',
+'  comfort(target);',
+'  <span class="k">await</span> songs.load([<span class="s">"The Reason"</span>, <span class="s">"I Won\'t Give Up"</span>]);',
+'  <span class="k">await</span> songs.finale.record(<span class="s">"All of Me"</span>, { singer: <span class="s">"old Dell"</span>, takes: <span class="s">"too many"</span> });',
+'  <span class="k">return</span> love.wrap({ bouquet: <span class="k">true</span>, bloopers: 3 });',
+'}',
+'',
+'Compiling 1,284 modules…',
+'@@PROG',
+'<span class="o">✓</span> kitchen/chai.ts',
+'<span class="o">✓</span> kitchen/breadAndButter.ts',
+'<span class="o">✓</span> bedroom/hotWaterBottle.ts <span class="c">(warmed to 52°C)</span>',
+'<span class="w">⚠</span>  old-dell/voice.ts: <span class="w">high notes may crack (expected)</span>',
+'<span class="o">✓</span> playlist/the-reason.mp3',
+'<span class="o">✓</span> playlist/i-wont-give-up.mp3',
+'<span class="o">✓</span> finale/all-of-me.cover.mp3 <span class="c">(4m29s, 37 failed takes discarded)</span>',
+'<span class="w">⚠</span>  bloopers/: <span class="w">3 files too embarrassing, shipping anyway</span>',
+'<span class="o">✓</span> assets/bouquet.svg <span class="c">(real ones pending: distance.km > 0)</span>',
+'',
+'Running tests…',
+'  <span class="o">PASS</span>  makes her smile <span class="c">(hopefully)</span>',
+'  <span class="o">PASS</span>  zero pressure, all suggestions optional',
+'  <span class="o">PASS</span>  apology is honest, not repeated 40 times',
+'  <span class="w">SKIP</span>  hug.deliver() <span class="c">— requires same city</span>',
+'',
+'Optimizing love.wrap()… <span class="o">done</span>',
+'Deploying to /supercomputer… <span class="o">done</span>',
+'',
+'<span class="o">BUILD SUCCESSFUL</span> in 3 nights <span class="c">(and 0 hours of sleep)</span>',
+];
+const log=document.getElementById('log'),rev=document.getElementById('reveal');
+let i=0,done=false;
+const cursor='<span class="cur"></span>';
+const fin=()=>{if(done)return;done=true;log.innerHTML=log.innerHTML.replace(cursor,'');rev.classList.add('on');rev.querySelector('a').focus()};
+const step=()=>{
+  if(done)return;
+  if(i>=L.length){setTimeout(fin,900);return}
+  const line=L[i++];
+  if(line==='@@PROG'){let n=0;const row=document.createElement('div');row.className='prog';log.appendChild(row);
+    const t=setInterval(()=>{n+=Math.ceil(Math.random()*9);if(n>=100)n=100;
+      row.textContent='['+'█'.repeat(Math.floor(n/4))+'░'.repeat(25-Math.floor(n/4))+'] '+n+'%';
+      log.scrollTop=log.scrollHeight;if(n>=100){clearInterval(t);setTimeout(step,250)}},90);return}
+  const d=document.createElement('div');d.innerHTML=line||'&nbsp;';
+  const old=log.querySelector('.cur');if(old)old.remove();
+  log.appendChild(d);d.insertAdjacentHTML('beforeend',' '+cursor);
+  log.scrollTop=log.scrollHeight;
+  setTimeout(step,line===''?120:(line.startsWith('<span class="c">$')?700:60+Math.random()*110));
+};
+document.getElementById('skip').addEventListener('click',fin);
+const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){log.innerHTML=L.filter(x=>x!=='@@PROG').map(x=>'<div>'+(x||'&nbsp;')+'</div>').join('');fin()}else setTimeout(step,500);
+}
+</script>
+</body>
+</html>
