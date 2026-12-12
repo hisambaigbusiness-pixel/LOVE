@@ -77,8 +77,8 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-o
   <div class="wrap">
     <p class="hand" style="margin:0 0 8px">from your old Dell, with love</p>
     <h1>For my Supercomputer</h1>
-    <p>You're running a lot of programs right now: exams, presentations, and a body that's being mean to you. Glad you took the painkillers 💗 Maybe some chai with bread and butter, the hot water bottle, a warm blanket… or none of it. Just ideas. You know what works for you way better than I do.</p>
-    <p>And let your worries go for a little while. I know I caused a lot of them, and I'm truly sorry, Taibu. I can't undo it, but I'm working on being better, not just saying it. Whatever you're feeling toward me right now, I'm still here, and I'll keep loving you. 🤍</p>
+    <p>You're running a lot of programs right now: exams, presentations, and a body that's being mean to you. Glad you took the painkillers 💗 Maybe some chai with bread and butter, the hot water bottle, a warm blanket… or none of it. You know what works for you way better than I do.</p>
+    <p>And let your worries go for a little while. Whatever you're feeling toward me right now, I'm still here, and I'll keep loving you. 🤍</p>
     <p>So I made you a soft little corner to visit whenever you feel like it.</p>
     <svg class="scene" viewBox="0 0 560 300" role="img" aria-label="A tray with a cup of chai, bread and butter, a hot water bottle and a small old laptop">
       <ellipse cx="280" cy="262" rx="250" ry="26" fill="var(--bg2)"/>
@@ -165,8 +165,7 @@ audio{width:100%;height:44px}
 </style>
 <section class="band" id="ideas" aria-labelledby="sg" style="background:var(--bg2)">
   <div class="wrap">
-    <p class="hand" style="margin:0">just ideas, skip any of them</p>
-    <h2 id="sg" style="font-size:clamp(32px,5vw,44px)">A few soft ideas for the Supercomputer</h2>
+        <h2 id="sg" style="font-size:clamp(32px,5vw,44px)">A few soft ideas for the Supercomputer</h2>
     <p style="color:var(--soft);margin:10px 0 0">None of these are rules. You know your body best, so keep whatever helps and ignore the rest.</p>
     <ol class="rules" id="rules"></ol>
     <div class="timer" aria-live="polite">
@@ -194,7 +193,7 @@ audio{width:100%;height:44px}
     <figure class="reveal"><img src="little-cutie.jpg" alt="Taiba as a little girl in a purple scarf, smiling"><figcaption>this little cutie 💜</figcaption></figure>
     <div class="msg reveal">
       <p>I'm sorry for hurting this little cutie. I love you in so many ways.</p>
-      <p>I've been struggling with a lot of things inside me, and I didn't give you the love I promised. That's on me, not on you, and I'm working on it.</p>
+      <p>I've been struggling with a lot of things inside me, and I didn't give you the love I promised. That's on me, not on you. I can't undo it, but I'm working on being better, not just saying it.</p>
       <p class="hand" style="font-size:28px;margin:22px 0 10px">Awa tasar sha kiawat di no bom jama ma xan</p>
       <p>Please don't think that way. I know this won't be easy to forget. So whenever you feel like doing gila, please do. If you want to shout, shout. Do whatever helps you get it out of you, even if it's at me. I won't be offended, and I won't deny your feelings.</p>
       <p>And every time it comes back and you ask me again, I'll answer you again, as many times as you need. I won't get annoyed. 🤍</p>
@@ -275,19 +274,19 @@ footer p{color:var(--soft);max-width:32em;margin:12px auto 0}
 const TRACKS=[
  {title:"The Reason",by:"Hoobastank",
   song:"",voice:"voice-the-reason.mp3",yt:"https://www.youtube.com/watch?v=-F9nCQtxkRw",ytid:"-F9nCQtxkRw",
-  story:"You're the reason I want to be better. I'm not perfect and I've hurt you, but you make me want to change who I used to be. I'm working on it every day."},
+  story:"You're the reason I want to be better. You make me want to change who I used to be."},
  {title:"I Won't Give Up",by:"Jason Mraz",song:"",voice:"voice-i-wont-give-up.mp3",yt:"https://youtu.be/TdN5GyTl8K0?si=nOVULcBrPWNPrcTc",ytid:"TdN5GyTl8K0",
   story:"That day I gave up. I wrote that message to push you away and make you hate me. But I couldn't, because your love for me is so much more than I ever imagined.\n\nSo I want to promise again, and I want you to hear it in music: this time I'm not going anywhere. Whatever happens, I'm not going anywhere."},
 ];
 const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:"all-of-me-cover.mp3",voice:"",
   story:"I practiced this one just for you. It's not perfect, but every note is yours.",
   notes:[ // [seconds into your cover, your line] — change the times to fit your take
-   [3,"Supercomputer, this one's for you 💻"],
+   [3,"Okay, deep breath. Here goes 🎤"],
    [45,"Yes, I practiced. Yes, there were bloopers. Scroll down 🙈"],
    [95,"Every shaky note in here is shaky because it's for you."],
    [145,"The fastest, smartest, kindest mind I know. And somehow you chose this old Dell."],
    [195,"I know I hurt you so much, but I want to fill you with love till I help you heal all the hurt I caused."],
-   [250,"Rest now, Taibu. I'm right here. 🤍"]],
+   [250,"Thank you for listening till the end, Taibu 🤍"]],
   bloopers:[["Blooper 1: the sudden stop","blooper-1.mp3"],["Blooper 2: words? what words","blooper-2.mp3"],["Blooper 3: let's try again","blooper-3.mp3"]]};
 
 const RULES=[
@@ -297,7 +296,7 @@ const RULES=[
  ["Or green tea. Or nothing at all.","Whatever feels good today is the right choice."],
  ["Study in small bits, if you can.","And if today isn't the day, that's okay too. You're still a supercomputer."],
  ["Be gentle with yourself.","Tired? Rest. Want to cry? That's okay. You're still amazing."],
- ["The old Dell is on standby.","Slow to boot, but always on for you. Message me if you feel like it, and if you don't, I'm still here."],
+ ["The old Dell is on standby.","Slow to boot, but always on for you. Message me if you feel like it. No pressure if you don't."],
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
