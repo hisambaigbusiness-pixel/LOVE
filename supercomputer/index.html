@@ -106,7 +106,7 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-o
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 </style>
 <nav class="jump" aria-label="Sections"><div>
-  <a href="#songs">🎵 Songs</a><a href="#smile">💐 A smile</a><a href="#garden">🌱 Garden</a><a href="#ideas">☕ Soft ideas</a><a href="#little">💜 Little you</a><a href="#end">🙂 The end</a>
+  <a href="#songs">🎵 Songs</a><a href="#smile">💐 A smile</a><a href="#ideas">☕ Soft ideas</a><a href="#little">💜 Little you</a><a href="#end">🙂 The end</a>
 </div></nav>
 
 <style>
@@ -148,7 +148,7 @@ audio{width:100%;height:44px}
     <ellipse class="petal" cx="88" cy="62" rx="4" ry="2.4" fill="#f2a7a0"/>
   </svg>
   <p class="hand" style="margin:10px 0 0">I can't hand you real ones yet, so here's a small one</p>
-  <div class="smile"><button id="smileBtn">Need a smile? Tap me</button><p id="smileOut" aria-live="polite"></p></div>
+  <div class="smile"><button id="smileBtn">Tap here 🌸</button><p id="smileOut" aria-live="polite"></p></div>
 </section>
 
 <style>
@@ -163,30 +163,6 @@ audio{width:100%;height:44px}
 #done{color:var(--rose);font-weight:800;min-height:1.6em}
 @media(max-width:600px){.timer{grid-template-columns:1fr;text-align:center}.timer .row{justify-content:center}}
 </style>
-<style>
-.garden{text-align:center}
-.plot{position:relative;max-width:560px;margin:18px auto 0;height:300px;border-radius:24px;overflow:hidden;cursor:pointer;touch-action:manipulation;background:linear-gradient(180deg,light-dark(#fde8e1,#2a1d33) 0%,light-dark(#fbefe9,#231829) 62%,#8a5a3c 62%,#6e4630 100%);border:1px solid var(--line)}
-.plot svg{position:absolute;inset:0;width:100%;height:100%}
-.plot .hint{position:absolute;left:0;right:0;top:40%;color:var(--soft);font-weight:600;pointer-events:none;transition:opacity .5s}
-.fl{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
-.fl .hd{transform-box:fill-box;transform-origin:50% 50%;animation:pop .7s .7s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
-@keyframes pop{from{transform:scale(0)}to{transform:none}}
-#gnote{min-height:3em;margin:14px auto 0;max-width:30em;font-family:Caveat,cursive;font-size:clamp(22px,5vw,28px);color:var(--rose);line-height:1.2;transition:opacity .4s}
-#gnote.out{opacity:0}
-#replant{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:6px}
-#replant[hidden]{display:none}
-</style>
-<section class="band garden" id="garden" aria-labelledby="gt">
-  <div class="wrap">
-    <h2 id="gt" style="font-size:clamp(28px,5vw,40px)">A little garden for you</h2>
-    <p style="color:var(--soft);margin:10px 0 0">No rules, no score. Tap the soil to grow a flower. Each one comes with a tiny note.</p>
-    <div class="plot" id="plot" role="button" tabindex="0" aria-label="Tap to grow a flower"><svg id="gsvg" viewBox="0 0 560 300" preserveAspectRatio="none"></svg><div class="hint" id="ghint">tap anywhere 🌱</div></div>
-    <p id="gnote" aria-live="polite"></p>
-    <button id="replant" hidden>Plant a new garden</button>
-  </div>
-</section>
-
 <section class="band" id="ideas" aria-labelledby="sg" style="background:var(--bg2)">
   <div class="wrap">
     <p class="hand" style="margin:0">just ideas, skip any of them</p>
@@ -239,8 +215,48 @@ footer p{color:var(--soft);max-width:32em;margin:12px auto 0}
     <h2>Heyyy, I hope I was able to put a small smile on your face 🙂</h2>
     <p>Your exams will go well, because you're you. And when this week is over, the old Dell will still be right here, slow as ever, loving you the whole time.</p>
     <p class="hand" style="margin-top:18px">— Hisam 💻</p>
+    <button id="bored" style="margin-top:26px;background:var(--chai);color:#1c1322">Bored? Tap to play a cute little game 🎮</button>
   </div>
 </footer>
+
+<style>
+.garden{text-align:center}
+.plot{position:relative;max-width:560px;margin:18px auto 0;height:300px;border-radius:24px;overflow:hidden;cursor:pointer;touch-action:manipulation;background:linear-gradient(180deg,light-dark(#fde8e1,#2a1d33) 0%,light-dark(#fbefe9,#231829) 62%,#8a5a3c 62%,#6e4630 100%);border:1px solid var(--line)}
+.plot svg{position:absolute;inset:0;width:100%;height:100%}
+.plot .hint{position:absolute;left:0;right:0;top:40%;color:var(--soft);font-weight:600;pointer-events:none;transition:opacity .5s}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+.fl .hd{transform-box:fill-box;transform-origin:50% 50%;animation:pop .7s .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+#gnote{min-height:3em;margin:14px auto 0;max-width:30em;font-family:Caveat,cursive;font-size:clamp(22px,5vw,28px);color:var(--rose);line-height:1.2;transition:opacity .4s}
+#gnote.out{opacity:0}
+#replant{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:6px}
+#replant[hidden]{display:none}
+.catch{position:relative;max-width:560px;margin:18px auto 0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,light-dark(#fde8e1,#2a1d33),light-dark(#fbefe9,#1f1526))}
+#cv{display:block;width:100%;height:400px;touch-action:none}
+.hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-weight:800;pointer-events:none;font-variant-numeric:tabular-nums}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(3px)}
+.ov[hidden]{display:none}.ov p{margin:0 0 14px;font-size:17px}.ov button{background:var(--rose);color:var(--bg)}
+#cmsg{position:absolute;left:0;right:0;top:44px;text-align:center;font-family:Caveat,cursive;font-size:26px;color:var(--rose);pointer-events:none;transition:opacity .5s;opacity:0}
+.garden h3{font-family:"Young Serif",serif;font-weight:400;font-size:clamp(24px,4.5vw,32px);margin:40px 0 0}
+</style>
+<section class="band garden" id="garden" aria-labelledby="gt" hidden>
+  <div class="wrap">
+    <h2 id="gt" style="font-size:clamp(28px,5vw,40px)">Snack Catch 🧺</h2>
+    <p style="color:var(--soft);margin:10px 0 0">Slide your finger to move the basket. Catch the snacks, dodge the grumpy cramp clouds 🌩️</p>
+    <div class="catch"><canvas id="cv" aria-label="Snack catching game"></canvas>
+      <div class="hud"><span id="csc">🍞 0</span><span id="clv">💗💗💗</span></div><div id="cmsg"></div>
+      <div class="ov" id="cov"><div><p id="cotext">Ready, Supercomputer?</p><button id="cgo">Play ▶</button></div></div>
+    </div>
+    <h3>Or something calmer: a little garden</h3>
+    <p style="color:var(--soft);margin:10px 0 0">No rules, no score. Tap the soil to grow a flower. Each one comes with a tiny note.</p>
+    <div class="plot" id="plot" role="button" tabindex="0" aria-label="Tap to grow a flower"><svg id="gsvg" viewBox="0 0 560 300" preserveAspectRatio="none"></svg><div class="hint" id="ghint">tap anywhere 🌱</div></div>
+    <p id="gnote" aria-live="polite"></p>
+    <button id="replant" hidden>Plant a new garden</button>
+  </div>
+</section>
+
+
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt">
   <div class="card">
@@ -314,8 +330,8 @@ startBtn.addEventListener("click",()=>{
 });
 document.getElementById("reset").addEventListener("click",()=>{clearInterval(tick);tick=null;left=1800;show();done.textContent="";startBtn.textContent="Start"});
 
-document.querySelectorAll('.track,.rules li,.timer,header .scene').forEach((el,i)=>el.classList.add('reveal'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('header .hand,header h1,header p,header .scene,section h2,section .wrap>p,.track,.rules li,.timer,.smile,#smile .hand,.cutie .msg p,footer .smiley,footer h2,footer p,#bored').forEach(el=>el.classList.add('reveal'));
+let rq=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;setTimeout(()=>t.classList.add('in'),(rq++%4)*110);setTimeout(()=>{rq=0},500);io.unobserve(t)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.addEventListener('play',e=>{
   if(e.target.tagName!=='AUDIO')return;
@@ -337,8 +353,8 @@ document.getElementById("smileBtn").addEventListener("click",()=>{let n;do{n=Mat
   sOut.classList.add("out");setTimeout(()=>{sOut.textContent=SMILES[n];sOut.classList.remove("out")},250)});
 
 const navLinks=[...document.querySelectorAll('.jump a')];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})}}),{rootMargin:'-40% 0px -55% 0px'});
-['songs','smile','garden','ideas','little','end'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const bar=a.parentElement;bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}}),{rootMargin:'-40% 0px -55% 0px'});
+['songs','smile','ideas','little','end'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
 
 const GN=["This one's for how fast your brain works.","This one's for your laugh.","This one's for getting through exam week.","This one's for being strong today, even when it hurts.","This one's for the little girl in the purple scarf.","This one's for resting without feeling guilty.","This one's for how clearly you explain everything.","This one's just because.","This one's for being exactly you."];
 const gsvg=document.getElementById('gsvg'),plot=document.getElementById('plot'),gnote=document.getElementById('gnote'),ghint=document.getElementById('ghint'),replant=document.getElementById('replant');
@@ -359,6 +375,34 @@ const grow=x=>{
 plot.addEventListener('click',e=>{const b=plot.getBoundingClientRect();grow(Math.max(30,Math.min(530,(e.clientX-b.left)/b.width*560)))});
 plot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();grow(40+Math.random()*480)}});
 replant.addEventListener('click',()=>{gsvg.innerHTML='';gc=0;gnote.textContent='';ghint.style.opacity=1;replant.hidden=true});
+
+document.getElementById('bored').addEventListener('click',e=>{const g=document.getElementById('garden');g.hidden=false;e.currentTarget.remove();g.querySelectorAll('h2,.wrap>p,.plot').forEach(el=>{el.classList.add('reveal');io.observe(el)});setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),60)});
+
+{
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),ov=document.getElementById('cov'),ot=document.getElementById('cotext'),go=document.getElementById('cgo'),sc=document.getElementById('csc'),lv=document.getElementById('clv'),msg=document.getElementById('cmsg');
+const GOOD=['🍞','☕','🍫','💗','🍓','🧁','🍵'],BAD='🌩️';
+const MS={10:'Snack queen 👑',25:'The old Dell is impressed (and hungry)',40:'Okay you\'re actually too good 😳',60:'Legend. Save me some bread and butter 🍞'};
+let W=0,H=0,bx=0,items=[],score=0,lives=3,run=false,last=0,spawn=0,elapsed=0,best=0;
+try{best=+localStorage.getItem('snackBest')||0}catch(e){}
+const size=()=>{const d=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);if(!bx)bx=W/2};
+new ResizeObserver(size).observe(cv);
+const move=e=>{const r=cv.getBoundingClientRect();bx=Math.max(26,Math.min(W-26,e.clientX-r.left))};
+cv.addEventListener('pointerdown',move);cv.addEventListener('pointermove',move);
+document.addEventListener('keydown',e=>{if(!run)return;if(e.key==='ArrowLeft')bx=Math.max(26,bx-30);if(e.key==='ArrowRight')bx=Math.min(W-26,bx+30)});
+const say=t=>{msg.textContent=t;msg.style.opacity=1;clearTimeout(say.t);say.t=setTimeout(()=>msg.style.opacity=0,1800)};
+const hud=()=>{sc.textContent='🍞 '+score;lv.textContent='💗'.repeat(lives)+'🤍'.repeat(3-lives)};
+const end=()=>{run=false;if(score>best){best=score;try{localStorage.setItem('snackBest',best)}catch(e){}}
+  ot.textContent=`The cramp clouds got sneaky 😤 You caught ${score} snacks${best?` (best: ${best})`:''}. Again?`;go.textContent='Play again ▶';ov.hidden=false};
+const loop=t=>{if(!run)return;const dt=Math.min(50,t-last)/1000;last=t;elapsed+=dt;
+  spawn-=dt;if(spawn<=0){const bad=Math.random()<Math.min(.32,.14+elapsed/200);items.push({x:20+Math.random()*(W-40),y:-24,v:(110+Math.random()*60)*(1+elapsed/70),e:bad?BAD:GOOD[Math.floor(Math.random()*GOOD.length)],bad});spawn=Math.max(.38,.9-elapsed/90)}
+  cx.clearRect(0,0,W,H);cx.textAlign='center';cx.textBaseline='middle';cx.font='30px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';
+  for(const it of items){it.y+=it.v*dt;cx.fillText(it.e,it.x,it.y)}
+  const by=H-34;cx.font='42px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';cx.fillText('🧺',bx,by);
+  items=items.filter(it=>{if(it.y>by-22&&it.y<by+16&&Math.abs(it.x-bx)<36){if(it.bad){lives--;say('Ouch, cramp cloud 🌩️');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}}else{score++;if(MS[score])say(MS[score])}hud();return false}return it.y<H+30});
+  if(lives<=0){end();return}requestAnimationFrame(loop)};
+go.addEventListener('click',()=>{size();items=[];score=0;lives=3;elapsed=0;spawn=.4;hud();ov.hidden=true;run=true;last=performance.now();say('Go go go 🧺');requestAnimationFrame(loop)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){run=false;ot.textContent='Paused. You caught '+score+' snacks 🍓';go.textContent='New round ▶';ov.hidden=false}});
+}
 }
 </script>
 </body>
