@@ -188,13 +188,16 @@ audio{width:100%;height:44px}
 </section>
 
 <style>
-footer{text-align:center}
+footer{text-align:center;background:linear-gradient(180deg,var(--bg),light-dark(#fde3dc,#3a2436));padding-bottom:clamp(48px,8vw,96px)}
+.smiley{width:64px;height:64px;display:block;margin:0 auto 14px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
 footer h2{font-size:clamp(28px,5vw,40px)}
 footer p{color:var(--soft);max-width:32em;margin:12px auto 0}
 </style>
 <footer class="band">
   <div class="wrap">
-    <h2>Rest now, Supercomputer.</h2>
+    <svg class="smiley" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#f7c6bd"/><circle cx="23" cy="27" r="3.2" fill="#2b1d27"/><circle cx="41" cy="27" r="3.2" fill="#2b1d27"/><path d="M21 38 q11 10 22 0" stroke="#2b1d27" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="17" cy="36" r="4" fill="#f2a7a0" opacity=".8"/><circle cx="47" cy="36" r="4" fill="#f2a7a0" opacity=".8"/></svg>
+    <h2>Heyyy, I hope I was able to put a small smile on your face 🙂</h2>
     <p>Your exams will go well, because you're you. And when this week is over, the old Dell will still be right here, slow as ever, loving you the whole time.</p>
     <p class="hand" style="margin-top:18px">— Hisam 💻</p>
   </div>
