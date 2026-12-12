@@ -60,6 +60,10 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-o
 .smile{margin-top:22px}.smile button{background:var(--chai);color:#1c1322}
 #smileOut{min-height:3.2em;max-width:30em;margin:14px auto 0;font-size:18px;color:var(--ink);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
 #smileOut.out{opacity:0;transform:scale(.96)}
+.reel{display:flex;align-items:center;gap:14px;max-width:360px;margin:22px auto 0;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;text-align:left;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.reel:hover{transform:translateY(-2px)}.reel:active{transform:scale(.97)}
+.rl-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:18px;background:linear-gradient(135deg,#f9a03f,#e1306c 55%,#8a3ab9)}
+.reel b{display:block;font-size:16px}.reel small{color:var(--soft);font-size:13px}
 </style>
 </head>
 <body>
@@ -149,6 +153,7 @@ audio{width:100%;height:44px}
   </svg>
   <p class="hand" style="margin:10px 0 0">I can't hand you real ones yet, so here's a small one</p>
   <div class="smile"><button id="smileBtn">Tap here 🌸</button><p id="smileOut" aria-live="polite"></p></div>
+  <a class="reel" href="https://www.instagram.com/share/_gnX7iW3Y" target="_blank" rel="noopener"><span class="rl-ic" aria-hidden="true">▶</span><span><b>Found this and thought of you 😄</b><small>Opens the reel on Instagram</small></span></a>
 </section>
 
 <style>
@@ -329,7 +334,7 @@ startBtn.addEventListener("click",()=>{
 });
 document.getElementById("reset").addEventListener("click",()=>{clearInterval(tick);tick=null;left=1800;show();done.textContent="";startBtn.textContent="Start"});
 
-document.querySelectorAll('header .hand,header h1,header p,header .scene,section h2,section .wrap>p,.track,.rules li,.timer,.smile,#smile .hand,.cutie .msg p,footer .smiley,footer h2,footer p,#bored').forEach(el=>el.classList.add('reveal'));
+document.querySelectorAll('header .hand,header h1,header p,header .scene,section h2,section .wrap>p,.track,.rules li,.timer,.smile,.reel,#smile .hand,.cutie .msg p,footer .smiley,footer h2,footer p,#bored').forEach(el=>el.classList.add('reveal'));
 let rq=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;setTimeout(()=>t.classList.add('in'),(rq++%4)*110);setTimeout(()=>{rq=0},500);io.unobserve(t)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.addEventListener('play',e=>{
