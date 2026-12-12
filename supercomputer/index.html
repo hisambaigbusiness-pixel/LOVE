@@ -74,7 +74,9 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--rose);outline-o
   <div class="wrap">
     <p class="hand" style="margin:0 0 8px">from your old Dell, with love</p>
     <h1>For my Supercomputer</h1>
-    <p>You're running a lot of programs right now: exams, presentations, and a body that's being mean to you. So I made you somewhere soft to rest for a bit. Put the hot water bottle where it hurts, make some chai, and press play.</p>
+    <p>You're running a lot of programs right now: exams, presentations, and a body that's being mean to you. Glad you took the painkillers 💗 Now the rest of the treatment: chai with bread and butter, the hot water bottle right where it hurts, a warm blanket, and bed. Doctor's orders (the doctor is an old Dell).</p>
+    <p>And let your worries go for a little while. I know I caused a lot of them, and I'm truly sorry, Taibu. I can't undo it, but I'm working on being better, not just saying it. Whatever you're feeling toward me right now, I'm still here, and I'll keep loving you. 🤍</p>
+    <p>So I made you somewhere soft to rest. Get cozy and press play.</p>
     <svg class="scene" viewBox="0 0 560 300" role="img" aria-label="A tray with a cup of chai, bread and butter, a hot water bottle and a small old laptop">
       <ellipse cx="280" cy="262" rx="250" ry="26" fill="var(--bg2)"/>
       <rect x="40" y="200" width="480" height="56" rx="20" fill="#8a5a3c"/><rect x="40" y="200" width="480" height="14" rx="7" fill="#a5714f"/>
@@ -205,7 +207,7 @@ const FINALE={title:"All of Me",by:"John Legend — sung by your old Dell",song:
    [145,"The fastest, smartest, kindest mind I know. And somehow you chose this old Dell."],
    [195,"I know I hurt you so much, but I want to fill you with love till I help you heal all the hurt I caused."],
    [250,"Rest now, Taibu. I'm right here. 🤍"]],
-  bloopers:[["Blooper 1","blooper-1.mp3"],["Blooper 2 (the long one)","blooper-2.mp3"],["Blooper 3","blooper-3.mp3"]]};
+  bloopers:[["Blooper 1: the sudden stop","blooper-1.mp3"],["Blooper 2: words? what words","blooper-2.mp3"],["Blooper 3: let's try again","blooper-3.mp3"]]};
 
 const RULES=[
  ["The Supercomputer is allowed to go into power-saving mode.","No guilt. Lie down. Roll around the bed as much as you want — that counts as cardio this week."],
@@ -219,7 +221,7 @@ const RULES=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const player=(label,src)=>`<div class="player"><label>${label}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></label>${src?`<audio controls preload="none" src="${esc(src)}"></audio>`:`<span class="empty">Coming soon</span>`}</div>`;
-const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.ytid?`<div class="player"><label>The song</label><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(t.ytid)}?rel=0&playsinline=1" title="${esc(t.title)} lyric video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt" href="${esc(t.yt)}" target="_blank" rel="noopener">Video not playing? Open it on YouTube</a></div>`:player(t.bloopers?"My cover":"The song",t.song)}${t.notes?`<div class="notes" aria-live="polite"><p id="note">Press play. I'll be whispering along 🤍</p></div>`:""}<p class="story">${esc(t.story)}</p>${t.bloopers?`<details class="bl"><summary>Bonus: the bloopers 🙈</summary>${t.bloopers.map(b=>player(esc(b[0]),b[1])).join("")}</details>`:""}</article>`;
+const card=(t,n)=>`<article class="track"><div class="n">${n}</div><h3>${esc(t.title)}</h3><div class="by">${esc(t.by)}</div>${t.voice?player("My voice note first",t.voice):""}${t.ytid?`<div class="player"><label>The song</label><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(t.ytid)}?rel=0&playsinline=1" title="${esc(t.title)} lyric video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt" href="${esc(t.yt)}" target="_blank" rel="noopener">Video not playing? Open it on YouTube</a></div>`:player(t.bloopers?"My cover":"The song",t.song)}${t.notes?`<div class="notes" aria-live="polite"><p id="note">Press play. I'll be whispering along 🤍</p></div>`:""}<p class="story">${esc(t.story)}</p>${t.bloopers?`<details class="bl"><summary>Bonus: the bloopers 🙈</summary><p style="margin:4px 0 6px;color:var(--soft);font-size:15px">There were sooo many more, but here are a few that actually got recorded.</p>${t.bloopers.map(b=>player(esc(b[0]),b[1])).join("")}</details>`:""}</article>`;
 
 const box=document.getElementById("tracks");
 box.innerHTML=TRACKS.map((t,i)=>card(t,"Song "+(i+1))).join("")+
